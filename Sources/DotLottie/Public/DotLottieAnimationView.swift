@@ -35,9 +35,9 @@ public class DotLottieAnimationView: PlatformViewBase, DotLottie {
         
         super.init(frame: .zero)
         
-        dotLottieViewModel.$framerate.sink { value in
-            if self.mtkView != nil {
-                self.mtkView.preferredFramesPerSecond = dotLottieViewModel.framerate
+        dotLottieViewModel.$framerate.sink { [weak self] value in
+            if let self, mtkView != nil {
+                mtkView.preferredFramesPerSecond = dotLottieViewModel.framerate
             }
         }.store(in: &cancellableBag)
         
@@ -52,7 +52,7 @@ public class DotLottieAnimationView: PlatformViewBase, DotLottie {
     private func setupMetalView() {
         mtkView = MTKView(frame: bounds)
         
-        self.coordinator = Coordinator(self, mtkView: mtkView)
+        self.coordinator = Coordinator(WeakWrapper(self), mtkView: mtkView)
         
         if let metalDevice = MTLCreateSystemDefaultDevice() {
             mtkView.device = metalDevice
@@ -107,6 +107,21 @@ public class DotLottieAnimationView: PlatformViewBase, DotLottie {
     
     public func subscribe(observer: Observer) {
         self.dotLottieViewModel.subscribe(observer: observer)
+    }
+    
+    private class WeakWrapper: DotLottie {
+        var dotLottieViewModel: DotLottieAnimation {
+            get { view?.dotLottieViewModel ?? initialDotLottieViewModel }
+            set {}
+        }
+        
+        private weak var view: DotLottieAnimationView?
+        private var initialDotLottieViewModel: DotLottieAnimation
+        
+        init(_ view: DotLottieAnimationView) {
+            self.view = view
+            self.initialDotLottieViewModel = view.dotLottieViewModel
+        }
     }
 }
 
