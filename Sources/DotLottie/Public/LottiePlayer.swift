@@ -331,9 +331,6 @@ open class DotLottiePlayerUIView: PlatformView {
         // Update config
         updateConfig()
         
-        // Set up loading observer
-        setupLoadingObserver(for: dotLottie)
-        
         // Set up interaction recognizers
         #if canImport(UIKit) || canImport(AppKit)
         setupInteractionRecognizers()
@@ -354,6 +351,9 @@ open class DotLottiePlayerUIView: PlatformView {
                 self.layoutSubtreeIfNeeded()
                 #endif
             }
+        } else {
+            // Set up loading observer
+            setupLoadingObserver(for: dotLottie)
         }
     }
     
