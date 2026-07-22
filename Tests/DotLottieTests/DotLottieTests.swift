@@ -79,8 +79,8 @@ final class DotLottieTests: XCTestCase {
     func testTickReturnsImageWhenLoaded() {
         let animation = makeAnimation(autoplay: true)
         XCTAssertTrue(animation.isLoaded())
-        
-        let image = animation.tick()
+
+        let image = animation.tick(dt: 0)
         XCTAssertNotNil(image, "tick() should return a CGImage for a loaded animation")
     }
     
@@ -90,7 +90,7 @@ final class DotLottieTests: XCTestCase {
             config: AnimationConfig(autoplay: true)
         )
         XCTAssertFalse(animation.isLoaded())
-        XCTAssertNil(animation.tick(), "tick() should return nil when animation is not loaded")
+        XCTAssertNil(animation.tick(dt: 0), "tick() should return nil when animation is not loaded")
     }
     
     // MARK: - Playback Controls
