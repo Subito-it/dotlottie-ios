@@ -237,4 +237,17 @@ final class DotLottieTests: XCTestCase {
         XCTAssertNotNil(inputs["isActive"], "Should have 'isActive' input")
         XCTAssertNotNil(inputs["count"], "Should have 'count' input")
     }
+
+    // MARK: - Memory
+
+    func testAnimationViewMemoryLeak() {
+        let animation = makeAnimation()
+        weak var weakView: DotLottieAnimationView?
+
+        autoreleasepool {
+            weakView = animation.view()
+        }
+
+        XCTAssertNil(weakView, "DotLottieAnimationView should be deallocated when released")
+    }
 }
